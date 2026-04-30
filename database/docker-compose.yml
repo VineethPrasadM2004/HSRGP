@@ -1,0 +1,39 @@
+# PostgreSQL for Report Generation Platform
+# Usage: docker-compose -f database/docker-compose.yml up -d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: report-platform-db
+    environment:
+      POSTGRES_USER: reportuser
+      POSTGRES_PASSWORD: reportpass
+      POSTGRES_DB: reportdb
+    # Use 5433 on host to avoid conflict with local Postgres on 5432; backend .env must use PGPORT=5433
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reportuser -d reportdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  seeder:
+    build:
+      context: ./seed
+      dockerfile: Dockerfile
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: reportdb
+      PGUSER: reportuser
+      PGPASSWORD: reportpass
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

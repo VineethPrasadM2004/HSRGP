@@ -1,0 +1,10 @@
+-- DynamoDB table **HSRGP** is not created via Postgres migrations.
+-- Create it in LocalStack (or AWS) with **pk** (HASH) + **sk** (RANGE), both String:
+--
+--   awslocal dynamodb create-table \
+--     --table-name HSRGP \
+--     --attribute-definitions AttributeName=pk,AttributeType=S AttributeName=sk,AttributeType=S \
+--     --key-schema AttributeName=pk,KeyType=HASH AttributeName=sk,KeyType=RANGE \
+--     --billing-mode PAY_PER_REQUEST
+--
+-- Optional: override table name in the API with env `DYNAMO_HSRGP_TABLE`.

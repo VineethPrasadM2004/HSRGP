@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    --primary: 220 60% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 94%;
+    --secondary-foreground: 220 30% 15%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 220 15% 94%;
+    --accent-foreground: 220 30% 15%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 220 60% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-bg: 220 25% 12%;
+    --sidebar-fg: 220 15% 70%;
+    --sidebar-active: 170 60% 50%;
+    --sidebar-heading: 0 0% 100%;
+
+    /* Category colors */
+    --cat-grocery: 220 65% 55%;
+    --cat-transport: 340 65% 55%;
+    --cat-housing: 25 80% 55%;
+    --cat-food: 0 65% 55%;
+    --cat-entertainment: 155 55% 45%;
+    --cat-shopping: 170 60% 50%;
+    --cat-vehicle: 220 10% 55%;
+
+    /* Chart */
+    --chart-bar: 220 65% 55%;
+
+    /* Savings card */
+    --savings-bg: 220 25% 14%;
+    --savings-fg: 0 0% 100%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+  }
+}

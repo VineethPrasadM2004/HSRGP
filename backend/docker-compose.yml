@@ -1,0 +1,50 @@
+# Backend API + Redis + RabbitMQ for Report Generation Platform
+# Usage: docker-compose -f backend/docker-compose.yml up -d
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: report-platform-api
+    networks:
+      - default
+      - database
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      CORS_ORIGIN: "http://localhost:8080,http://localhost:5173"
+      # Connect to the Postgres DB service on the shared Docker network
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: reportdb
+      PGUSER: reportuser
+      PGPASSWORD: reportpass
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://rabbitmq:5672
+    ports:
+      - "4000:3000"
+    depends_on:
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_started
+
+  redis:
+    image: redis:7-alpine
+    container_name: report-platform-redis
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: report-platform-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+networks:
+  default:
+  database:
+    external: true
+    name: database_default
