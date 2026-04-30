@@ -37,6 +37,14 @@ Thumbs.db
 localstack/**/data/
 localstack/**/volume/
 **/.localstack/
+localstack/cache/
+localstack/cache/**
+
+# binary lockfiles / caches
+*.lockb
+
+# avoid committing password hashes used for local testing
+backend/scripts/admin-hash.txt
 
 # --- Misc ---
 tmp_*
